@@ -18,7 +18,7 @@ h1{color:var(--deep);font-size:clamp(2rem,7vw,3.6rem);margin:8px 0 18px}h2{color
 .book-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}.book{min-height:160px;padding:18px 10px;border-radius:12px 22px 22px 12px;background:linear-gradient(135deg,#7eb5e6,#d8ecff);border-left:8px solid #3c79b4;color:#173e65;font-weight:bold;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;box-shadow:4px 5px 9px #24405b20}.book span{font-size:2.2rem;margin-bottom:10px}
 .reader{background:#fffdf4;border:3px solid #e7d9b6;border-radius:10px;padding:28px;max-width:620px;min-height:300px;margin:15px auto;box-shadow:0 8px 20px #0001}.reader p{font-size:1.15rem;line-height:1.9}.reader-controls{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .game-area{margin:15px auto;max-width:600px}.board{display:grid;gap:5px;justify-content:center;margin:15px auto}.xo{grid-template-columns:repeat(3,90px)}.xo button{height:90px;font-size:2rem;background:#e8f4ff;color:#245b91;border:2px solid #a8d1f1;padding:0}.sudoku{grid-template-columns:repeat(9, min(8vw,42px));gap:2px}.sudoku input{width:min(8vw,42px);height:min(8vw,42px);text-align:center;font-size:1rem;border:1px solid #9dbed9;background:white;color:#24405b}.sudoku input:nth-child(9n+1){border-left:3px solid #4b91d1}.sudoku input:nth-child(3n){border-right:2px solid #4b91d1}.sudoku input:nth-child(n+19):nth-child(-n+27),.sudoku input:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid #4b91d1}
-canvas{max-width:100%;background:#eaf5ff;border:3px solid #a9d1f2;border-radius:14px;touch-action:none}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}.controls button{min-width:52px}.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}.photo-frame{background:white;padding:10px 10px 28px;border:1px solid #d6e5f0;box-shadow:0 8px 20px #24405b20;transform:rotate(-1deg)}.photo-frame:nth-child(even){transform:rotate(1.5deg)}.photo-frame img{width:100%;height:250px;object-fit:cover;border-radius:4px}.footer{margin-top:20px;color:#7592aa;font-size:.85rem}.hidden{display:none!important}
+canvas{max-width:100%;background:#eaf5ff;border:3px solid #a9d1f2;border-radius:14px;touch-action:none}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px}.controls button{min-width:52px}.footer{margin-top:20px;color:#7592aa;font-size:.85rem}.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -49,7 +49,6 @@ canvas{max-width:100%;background:#eaf5ff;border:3px solid #a9d1f2;border-radius:
   <div class="gift" onclick="show('letter')"><div class="emoji">💌</div><h3>Gift 1</h3><p>A little letter</p></div>
   <div class="gift" onclick="show('library')"><div class="emoji">📚</div><h3>Gift 2</h3><p>A tiny story library</p></div>
   <div class="gift" onclick="show('games')"><div class="emoji">🎮</div><h3>Gift 3</h3><p>Games corner</p></div>
-  <div class="gift" onclick="show('memories')"><div class="emoji">📸</div><h3>Gift 4</h3><p>Our moments</p></div>
  </div></div>
 </section>
 
@@ -79,7 +78,6 @@ canvas{max-width:100%;background:#eaf5ff;border:3px solid #a9d1f2;border-radius:
 <section id="snakeReady" class="screen"><div class="panel"><button class="back secondary" onclick="show('games')">← Exit game</button><h2>🐛 Apple worm</h2><h2>ready to play?</h2><div class="buttons"><button onclick="startSnake()">yes</button><button class="secondary" onclick="show('games')">no</button></div></div></section>
 <section id="snakeGame" class="screen"><div class="panel"><button class="back secondary" onclick="stopSnake();show('games')">← Exit game</button><h2>Guide the worm to the apple 🍎</h2><canvas id="snakeCanvas" width="360" height="360"></canvas><div class="controls"><button onclick="setSnakeDir(0,-1)">↑</button><button onclick="setSnakeDir(-1,0)">←</button><button onclick="setSnakeDir(0,1)">↓</button><button onclick="setSnakeDir(1,0)">→</button></div><p id="snakeStatus">Apples eaten: 0</p></div></section>
 
-<section id="memories" class="screen"><div class="panel"><button class="back secondary" onclick="show('gifts')">← Exit gift</button><div style="font-size:2rem">💙 ✨ 📸 ✨ 💙</div><h2>Do u remember these moments?</h2><div class="photo-grid" id="photoGrid"></div><p class="tiny">More memories can be added to the images folder.</p></div></section>
 <script>
 const screens=[...document.querySelectorAll('.screen')];
 function show(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo(0,0)}
@@ -135,8 +133,5 @@ function setSnakeDir(x,y){if(x===-sdx&&y===-sdy)return;sdx=x;sdy=y}
 function drawSnake(){let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,360,360);ctx.fillStyle='#fff';ctx.fillRect(0,0,360,360);ctx.font='20px Arial';ctx.fillText('🍎',apple.x*20,apple.y*20+18);snake.forEach((p,i)=>{ctx.fillStyle=i?'#73b2e6':'#245b91';ctx.fillRect(p.x*20+1,p.y*20+1,18,18)});document.getElementById('snakeStatus').textContent='Apples eaten: '+snakeScore}
 function snakeStep(){let head={x:snake[0].x+sdx,y:snake[0].y+sdy};if(head.x<0||head.y<0||head.x>=18||head.y>=18||snake.some(p=>p.x===head.x&&p.y===head.y)){snake=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];sdx=1;sdy=0;document.getElementById('snakeStatus').textContent='Oops! New round — apples eaten: '+snakeScore;return}snake.unshift(head);if(head.x===apple.x&&head.y===apple.y){snakeScore++;placeApple()}else snake.pop();drawSnake()}
 document.addEventListener('keydown',e=>{if(document.getElementById('snakeGame').classList.contains('active')){let k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();setSnakeDir(...k)}}});
-// Memory photos
-const photoGrid=document.getElementById('photoGrid');
-['moment-1.png','moment-2.jpg','moment-3.jpg'].forEach((f,i)=>{let wrap=document.createElement('div');wrap.className='photo-frame';let img=document.createElement('img');img.src='images/'+f;img.alt='Alaa memory '+(i+1);img.onerror=()=>{wrap.remove()};wrap.appendChild(img);photoGrid.appendChild(wrap)});
 </script>
 </body></html>
