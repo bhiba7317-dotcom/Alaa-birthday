@@ -145,4 +145,40 @@ function drawSnake(){let c=document.getElementById('snakeCanvas'),ctx=c.getConte
 function snakeStep(){let head={x:snake[0].x+sdx,y:snake[0].y+sdy};if(head.x<0||head.y<0||head.x>=18||head.y>=18||snake.some(p=>p.x===head.x&&p.y===head.y)){snake=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];sdx=1;sdy=0;document.getElementById('snakeStatus').textContent='Oops! New round — apples eaten: '+snakeScore;return}snake.unshift(head);if(head.x===apple.x&&head.y===apple.y){snakeScore++;sfx('eat');placeApple()}else snake.pop();drawSnake()}
 document.addEventListener('keydown',e=>{if(document.getElementById('snakeGame').classList.contains('active')){let k={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(k){e.preventDefault();setSnakeDir(...k)}}});
 </script>
+
+<!-- Twemoji: use one consistent emoji design across devices -->
+<script src="https://cdn.jsdelivr.net/npm/@twemoji/api@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+<script>
+(function(){
+  function applyTwemoji(root){
+    if(!window.twemoji || !root) return;
+    if(root.nodeType === 1 && root.tagName === 'IMG') return;
+    window.twemoji.parse(root, {
+      folder: 'svg',
+      ext: '.svg',
+      base: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/'
+    });
+  }
+  function start(){
+    applyTwemoji(document.body);
+    const observer = new MutationObserver(function(records){
+      for(const record of records){
+        if(record.type === 'childList') record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1) applyTwemoji(node);
+          else if(node.nodeType === 3 && node.parentElement) applyTwemoji(node.parentElement);
+        });
+        else if(record.type === 'characterData' && record.target.parentElement) applyTwemoji(record.target.parentElement);
+      }
+    });
+    observer.observe(document.body, {childList:true, subtree:true, characterData:true});
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<style>
+img.emoji { height: 1em; width: 1em; margin: 0 .04em 0 .04em; vertical-align: -0.12em; display: inline-block; }
+.emoji img.emoji { height: 1em; width: 1em; }
+</style>
+
 </body></html>
